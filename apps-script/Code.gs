@@ -19,6 +19,7 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     if (body.action === 'upload') return json_(upload_(body));
     if (body.action === 'delete') return json_(remove_(body));
+    if (/^(folders|createFolder|renameFolder|deleteFolder)$/.test(body.action)) return json_(folders_(body));
     throw fail_('คำสั่งไม่ถูกต้อง', 'BAD_ACTION');
   } catch (err) {
     console.error(err && err.stack || err);
@@ -80,7 +81,9 @@ function upload_(b) {
   lock.waitLock(20000);
   var folder;
   try {
-    folder = child_(child_(DriveApp.getFolderById(folderId_()), eventName), Utilities.formatDate(now, tz, 'yyyy-MM-dd'));
+    var root = DriveApp.getFolderById(folderId_());
+    var target = b.folderId ? sub_(root, b.folderId) : child_(root, eventName);
+    folder = child_(target, Utilities.formatDate(now, tz, 'yyyy-MM-dd'));
   } finally { lock.releaseLock(); }
 
   var file = folder.createFile(blob);
@@ -105,6 +108,58 @@ function remove_(b) {
   try { supabase_('photos?drive_file_id=eq.' + id, { method: 'delete' }); }
   catch (err) { console.error(err); }
   return { ok: true };
+}
+
+// ---------- จัดการโฟลเดอร์ (เฉพาะโฟลเดอร์ย่อยชั้นแรกของโฟลเดอร์กลาง) ----------
+function sub_(root, id) {
+  var it = root.getFolders();
+  while (it.hasNext()) { var f = it.next(); if (f.getId() === id) return f; }
+  throw fail_('ไม่พบโฟลเดอร์ที่เลือก กดปุ่ม "โฟลเดอร์" เพื่อเลือกใหม่', 'NO_FOLDER');
+}
+
+function checkAdmin_(given) {
+  var real = prop_('ADMIN_PASSCODE');
+  if (!real) throw fail_('ยังไม่ได้ตั้ง ADMIN_PASSCODE ใน Script Properties', 'NO_ADMIN');
+  var cache = CacheService.getScriptCache(), n = Number(cache.get('adminFail') || 0);
+  if (n >= 10) throw fail_('ใส่รหัสผิดหลายครั้ง รอ 10 นาที', 'LOCKED');
+  if (given !== real) {
+    cache.put('adminFail', String(n + 1), 600);
+    throw fail_('รหัสผู้ดูแลไม่ถูกต้อง', 'BAD_ADMIN');
+  }
+}
+
+function hasFiles_(f) {
+  if (f.getFiles().hasNext()) return true;
+  var it = f.getFolders();
+  while (it.hasNext()) if (hasFiles_(it.next())) return true;
+  return false;
+}
+
+function folders_(b) {
+  var pass = prop_('PASSCODE');
+  if (pass && b.passcode !== pass) throw fail_('รหัสเข้าร่วมงานไม่ถูกต้อง', 'BAD_PASSCODE');
+  var root = DriveApp.getFolderById(folderId_());
+  if (b.action !== 'folders') {
+    checkAdmin_(b.admin);
+    var name = String(b.name || '').replace(/[\\\/\u0000-\u001f]/g, '').trim().slice(0, 60);
+    if (b.action !== 'deleteFolder') {
+      if (!name) throw fail_('กรุณาใส่ชื่อโฟลเดอร์', 'BAD_NAME');
+      if (root.getFoldersByName(name).hasNext()) throw fail_('มีโฟลเดอร์ชื่อนี้แล้ว', 'DUPLICATE');
+    }
+    if (b.action === 'createFolder') root.createFolder(name);
+    else {
+      var target = sub_(root, b.folderId);
+      if (b.action === 'renameFolder') target.setName(name);
+      else {
+        if (hasFiles_(target)) throw fail_('โฟลเดอร์ยังมีไฟล์ ลบได้เฉพาะโฟลเดอร์ว่าง', 'NOT_EMPTY');
+        target.setTrashed(true);
+      }
+    }
+  }
+  var list = [], it = root.getFolders();
+  while (it.hasNext()) { var f = it.next(); list.push({ id: f.getId(), name: f.getName() }); }
+  list.sort(function (a, c) { return a.name.localeCompare(c.name); });
+  return { ok: true, folders: list };
 }
 
 // กด Run ฟังก์ชันนี้หนึ่งครั้งเพื่ออนุญาตสิทธิ์และตรวจการตั้งค่า

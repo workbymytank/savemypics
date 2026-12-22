@@ -48,4 +48,4 @@ revoke all on function public.list_photos(text,integer,timestamptz,text,boolean)
 grant execute on function public.event_photo_count(text) to anon, authenticated;
 grant execute on function public.list_photos(text,integer,timestamptz,text,boolean) to anon, authenticated;
 
-insert into public.events (slug, name) values ('main', 'ภาพบรรยากาศงาน') on conflict (slug) do nothing;
+insert into public.events (slug, name) values ('main', 'ภาพถ่ายประจำวัน') on conflict (slug) do nothing;

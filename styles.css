@@ -49,7 +49,7 @@ button,input{font:inherit;color:inherit}
 .flash.on{animation:flash .22s ease-out}
 @keyframes flash{from{opacity:.85}to{opacity:0}}
 
-.who-row{display:flex;justify-content:center;align-items:center;gap:10px;font-size:.85rem;color:var(--mute)}
+.who-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;font-size:.85rem;color:var(--mute)}
 .who-row b{color:var(--text);font-weight:500}
 .link{background:none;border:0;color:var(--accent);padding:6px 4px;cursor:pointer;font-size:.85rem}
 
@@ -144,3 +144,7 @@ dialog input:focus{border-color:var(--accent);outline:none}
 .confirm-note{font-size:.8rem;color:var(--mute);line-height:1.6}
 
 .shot[data-s=ok]{cursor:pointer}
+a.link{text-decoration:none}
+#folderList{max-height:35vh;overflow:auto;margin-bottom:14px}
+.frow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.frow .pick{flex:1;text-align:left;background:none;border:0;color:var(--text);padding:8px 0;cursor:pointer;overflow-wrap:anywhere}

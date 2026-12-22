@@ -1,4 +1,4 @@
-# แอปรวมภาพบรรยากาศงาน (หน้าตาแบบกล้อง)
+# แอปรวมภาพถ่ายประจำวัน (หน้าตาแบบกล้อง)
 
 ผู้ร่วมงานเปิดลิงก์ ถ่ายภาพหรือเลือกจากอัลบั้ม ภาพเข้าไดรฟ์กลางของงานโดยอัตโนมัติ
 
@@ -15,12 +15,13 @@
 
 ## 1) Supabase
 รัน `supabase/migration.sql` แล้ว (บันทึกไว้เป็นอ้างอิง) และใส่ URL/publishable key ใน `config.js` แล้ว
-ถ้าอยากเปลี่ยนชื่อ "ภาพบรรยากาศงาน" ให้แก้ในตาราง `events`
+ถ้าอยากเปลี่ยนชื่อ "ภาพถ่ายประจำวัน" ให้แก้ในตาราง `events`
 
 ## 2) Apps Script (ไดรฟ์)
 1. script.google.com > โครงการใหม่ วาง `apps-script/Code.gs` และแทนที่ `appsscript.json` (เปิด Show manifest ที่ Project Settings)
 2. Project Settings > Script properties
    - `FOLDER_ID` = `1BttUSQEs9GSZ7Q1bbfeT0Bsisf_vt0TS`
+   - `ADMIN_PASSCODE` = รหัสผู้ดูแล สำหรับสร้าง/เปลี่ยนชื่อ/ลบโฟลเดอร์
    - `PASSCODE` = รหัสเข้าร่วมงาน (แนะนำ)
    - `SUPABASE_URL` และ `SUPABASE_SERVICE_KEY` = ใช้บันทึกรายการภาพลง Supabase (ใช้ service_role แบบ legacy ที่ขึ้นต้น `eyJ` ถ้าไม่ใส่ อัลบั้มจะว่าง)
 3. Run `testSetup` แล้วกดอนุญาตสิทธิ์

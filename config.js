@@ -7,6 +7,9 @@ window.APP_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_LitVyv0-nB_icGpDbrAzwQ_QeQp3us2",
 
   // งานเริ่มต้น เปลี่ยนงานได้ด้วยลิงก์ ?e=ชื่อสั้นภาษาอังกฤษ
+  // โฟลเดอร์ Drive กลาง (ปุ่ม "เปิดไดรฟ์")
+  DRIVE_URL: "https://drive.google.com/drive/folders/1BttUSQEs9GSZ7Q1bbfeT0Bsisf_vt0TS",
+
   DEFAULT_EVENT: "main",
-  EVENT_NAME: "ภาพบรรยากาศงาน"
+  EVENT_NAME: "ภาพถ่ายประจำวัน"
 };

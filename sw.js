@@ -1,6 +1,6 @@
 // ดึงจากเน็ตก่อนเสมอ ใช้สำเนาเฉพาะตอนออฟไลน์ (อัปเดตแอปจึงเห็นทันที)
-const CACHE = 'shell-v1';
-const SHELL = ['/', '/styles.css', '/app.js', '/config.js', '/pwa.js'];
+const CACHE = 'shell-v2';
+const SHELL = ['/', '/styles.css', '/app.js', '/config.js', '/pwa.js', '/folders.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

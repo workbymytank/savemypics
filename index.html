@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C0D10">
-<title>ถ่ายภาพบรรยากาศงาน</title>
+<title>ถ่ายภาพประจำวัน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/icons/icon-192.png">
-<meta name="apple-mobile-web-app-title" content="ภาพงาน">
+<meta name="apple-mobile-web-app-title" content="ภาพประจำวัน">
 </head>
 <body>
 <div class="app">
@@ -20,7 +20,7 @@
   <header class="top">
     <div class="event">
       <span class="rec" aria-hidden="true"></span>
-      <h1 id="eventName">ภาพบรรยากาศงาน</h1>
+      <h1 id="eventName">ภาพถ่ายประจำวัน</h1>
     </div>
     <button type="button" class="pool" id="albumBtn" title="ดูภาพทั้งหมดที่ทุกคนส่งเข้าไดรฟ์กลางของงานนี้">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -40,7 +40,7 @@
       </div>
 
       <div class="hint" id="hint">
-        <strong>ถ่ายภาพบรรยากาศงาน</strong>
+        <strong>ถ่ายภาพประจำวัน</strong>
         <span>ภาพทุกใบเข้าไดรฟ์กลางของงานทันที</span>
       </div>
       <div class="flash" id="flash" aria-hidden="true"></div>
@@ -49,6 +49,8 @@
     <div class="who-row">
       <span>ถ่ายในชื่อ <b id="who">ไม่ระบุชื่อ</b></span>
       <button type="button" class="link" id="whoBtn">เปลี่ยน</button>
+      <button type="button" class="link" id="folderBtn">โฟลเดอร์</button>
+      <a class="link" id="driveLink" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1BttUSQEs9GSZ7Q1bbfeT0Bsisf_vt0TS">เปิด Google Drive</a>
       <button type="button" class="link" id="installBtn" hidden>ติดตั้งแอป</button>
     </div>
   </main>
@@ -132,8 +134,20 @@
   </form>
 </dialog>
 
+<dialog id="folderSheet">
+  <h2>จัดการโฟลเดอร์</h2>
+  <p class="sheet-note">ภาพใหม่จะส่งเข้า: <b id="folderCur"></b></p>
+  <div id="folderList"></div>
+  <label for="folderName">ชื่อโฟลเดอร์ใหม่</label>
+  <input id="folderName" maxlength="60">
+  <button type="button" class="link" id="folderAdd">สร้างโฟลเดอร์</button>
+  <p class="err" id="folderMsg" aria-live="polite"></p>
+  <form method="dialog"><button class="go">เสร็จ</button></form>
+</dialog>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="pwa.js"></script>
+<script src="folders.js"></script>
 </body>
 </html>

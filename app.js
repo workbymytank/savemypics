@@ -35,7 +35,7 @@
   /* ---------- ชื่อผู้ถ่าย / รหัส ---------- */
   function paintWho() { el.who.textContent = store.get('who') || 'ไม่ระบุชื่อ'; }
   paintWho();
-  el.eventName.textContent = C.EVENT_NAME || 'ภาพบรรยากาศงาน';
+  el.eventName.textContent = C.EVENT_NAME || 'ภาพถ่ายประจำวัน';
 
   function openSheet(wrongPass) {
     el.nameInput.value = store.get('who');
@@ -76,7 +76,7 @@
         body: JSON.stringify({
           action: 'upload', slug,
           uploader: store.get('who'), passcode: store.get('pass'),
-          data: it.b64, owner: ownerToken()
+          data: it.b64, owner: ownerToken(), folderId: it.folder
         })
       });
     } catch (e) { throw coded('ส่งไม่ได้ ตรวจสัญญาณอินเทอร์เน็ต', 'NETWORK'); }
@@ -237,7 +237,7 @@
 
   /* ---------- คิวอัปโหลด ---------- */
   function addShot(enc, failMsg) {
-    const it = { b64: enc && enc.b64, thumb: enc && enc.thumb, preview: enc && enc.preview, state: failMsg ? 'err' : 'wait', msg: failMsg || '', tries: 0 };
+    const it = { folder: store.get('folder'), b64: enc && enc.b64, thumb: enc && enc.thumb, preview: enc && enc.preview, state: failMsg ? 'err' : 'wait', msg: failMsg || '', tries: 0 };
     it.node = document.createElement('button');
     it.node.type = 'button';
     it.node.className = 'shot';
