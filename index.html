@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="ภาพงาน">
 </head>
 <body>
 <div class="app">
@@ -45,6 +49,7 @@
     <div class="who-row">
       <span>ถ่ายในชื่อ <b id="who">ไม่ระบุชื่อ</b></span>
       <button type="button" class="link" id="whoBtn">เปลี่ยน</button>
+      <button type="button" class="link" id="installBtn" hidden>ติดตั้งแอป</button>
     </div>
   </main>
 
@@ -119,7 +124,16 @@
   </form>
 </dialog>
 
+<dialog id="installSheet">
+  <form method="dialog">
+    <h2>ติดตั้งลงหน้าจอ</h2>
+    <p class="sheet-note" id="installHelp"></p>
+    <button class="go">เข้าใจแล้ว</button>
+  </form>
+</dialog>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>
